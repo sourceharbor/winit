@@ -1,8 +1,12 @@
 //! File drag and drop through the core `wl_data_device` protocol.
 //!
-//! A drag that offers `text/uri-list` is accepted with the copy action. Its list is read as soon
-//! as it enters a window, so the window hears `HoveredFile` for each local file while the drag is
-//! over it, `HoveredFileCancelled` when it leaves, and `DroppedFile` for each file once dropped.
+//! A drag that offers `text/uri-list` is accepted with the copy action. Drag coordinates are
+//! reported via `HoveredFileMoved` on enter and motion, which can arrive before `HoveredFile`.
+//!
+//! Its list is read as soon as it enters a window, so the window hears `HoveredFile` for every
+//! local file while the drag is over it, `DroppedFile` for each local file once dropped, and
+//! `HoveredFileCancelled` when the drag leaves (including before its list has been read), or
+//! whenever a drop contains no local files (such as a list with only an `https` address).
 
 use std::ffi::OsStr;
 use std::fs::File;

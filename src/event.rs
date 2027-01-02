@@ -186,9 +186,17 @@ pub enum WindowEvent {
     HoveredFile(PathBuf),
 
     /// A file drag entered or moved over the window at the given physical position.
+    ///
+    /// ## Platform-specific
+    /// - **Wayland:** Sent only on Wayland; can arrive before `HoveredFile`.
+    /// - **Other platforms:** Unsupported.
     HoveredFileMoved(PhysicalPosition<f64>),
 
-    /// A file was hovered, but has exited the window.
+    /// A file drag was cancelled or dropped without any local files.
+    ///
+    /// This is emitted when a hovered file exits the window, when a drag leaves before its file
+    /// list has been read, or when a drop contains no local files (such as a list with only an
+    /// `https` address).
     ///
     /// There will be a single `HoveredFileCancelled` event triggered even if multiple files were
     /// hovered.

@@ -46,6 +46,8 @@ changelog entry.
   with an activation token obtained elsewhere (e.g. the launcher's), consuming it.
 - On Wayland, report `HoveredFile`, `HoveredFileCancelled` and `DroppedFile` for files dragged
   onto a window, through a `wl_data_device` bound for each seat.
+- On Wayland, add `WindowEvent::HoveredFileMoved`, which reports the position of a file drag in
+  physical pixels. Exhaustive matches on `WindowEvent` need a new arm for it.
 - On Wayland, add `ActiveEventLoopExtWayland::clipboard` and `platform::wayland::Clipboard`, which
   read and write text on the clipboard through winit's data device, so toolkits don't need to bind
   a second one.
