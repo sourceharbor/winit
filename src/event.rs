@@ -185,7 +185,18 @@ pub enum WindowEvent {
     /// separately.
     HoveredFile(PathBuf),
 
-    /// A file was hovered, but has exited the window.
+    /// A file drag entered or moved over the window at the given physical position.
+    ///
+    /// ## Platform-specific
+    /// - **Wayland:** Sent only on Wayland; can arrive before `HoveredFile`.
+    /// - **Other platforms:** Unsupported.
+    HoveredFileMoved(PhysicalPosition<f64>),
+
+    /// A file drag was cancelled or dropped without any local files.
+    ///
+    /// This is emitted when a hovered file exits the window, when a drag leaves before its file
+    /// list has been read, or when a drop contains no local files (such as a list with only an
+    /// `https` address).
     ///
     /// There will be a single `HoveredFileCancelled` event triggered even if multiple files were
     /// hovered.
@@ -1055,6 +1066,7 @@ mod tests {
                 with_window_event(Resized((0, 0).into()));
                 with_window_event(DroppedFile("x.txt".into()));
                 with_window_event(HoveredFile("x.txt".into()));
+                with_window_event(HoveredFileMoved((0, 0).into()));
                 with_window_event(HoveredFileCancelled);
                 with_window_event(Ime(Enabled));
                 with_window_event(CursorMoved { device_id: did, position: (0, 0).into() });
